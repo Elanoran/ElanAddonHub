@@ -47,15 +47,17 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
   and the ones that need an Iron Oven next to the fire.
 - **Recipes around your skill** in their colours, and **recipe seller pins** on the world map for your side.
 
-### Cookbook
+### Recipe book
 
-- **Every cooking recipe in a window of its own**: the **Cookbook** button above your Cooking window (switch it off on the
-  Cooking tab), or `/eprof cookbook`. Search, and filter by known, missing, can learn now, and buff.
-- **Each recipe's page:** skill-up points, buff, ingredients with what you have and where to get the rest, and where to learn
-  it (trainer, vendor, drop, quest) with a waypoint when there is a spot on the map. Some Forever-new recipes have no known
-  source yet.
-- **It learns from the game:** open your Cooking window once, so the book knows your recipes; a trainer's window tells it the
-  skill each recipe is taught at.
+- **Every recipe of your professions in a window of its own** (the Cookbook for Cooking): the button above your profession
+  window (switch it off on the Cooking tab), `/eprof book [profession]` or `/eprof cookbook`. Search, and filter by known,
+  missing, can learn now, and how you get it (Cooking: by buff).
+- **An emblem per recipe** says how you get it: trainer, vendor, reputation, quest, drop or chest; faded when you can't get it yet.
+- **Each recipe's page:** skill-up points, ingredients with what you have and where to get the rest, and where to learn it, with
+  a waypoint when there is a spot on the map.
+- **It learns from the game:** open each profession window once, so the book knows your recipes; a trainer's window tells it
+  the skill each recipe is taught at (an estimate, `~`, until then).
+- Many Forever-new recipes have no known source yet: they are left out unless you tick *Source unknown*.
 
 ### With Zygor Guides
 
@@ -97,7 +99,7 @@ Right-click the minimap button for Fishing. It is also under Options > AddOns.
 | `/angler bind <key>`, `/angler bindgear <key>` | the Cast / hook key and the Pole / weapons key |
 | `/eprof skills` | the Skills & trainers tab · `/eprof skills map`, `minimap`, `outgrown`: the trainer pins |
 | `/eprof guide` | the Guide tab · `/eprof guide show\|hide\|next\|prev`: the tracker |
-| `/eprof cookbook` | the Cookbook · `/eprof cooking`: the Cooking tab |
+| `/eprof book [profession]` | the recipe book · `/eprof cookbook`: Cooking's · `/eprof cooking`: the Cooking tab |
 | `/eprof zygor` | what the Zygor bridge sees · `/eprof zygor sync`, `yield` `on` / `off`: the skill sync, the tracker stepping aside |
 | `/eprof minimap` | show or hide the minimap button |
 | `/eprof changes`, `bugs`, `diag` | what's new, its Bug Trap, a diagnostics run for the Outpost's Health window |
