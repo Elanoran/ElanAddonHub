@@ -58,6 +58,8 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
 - **It learns from the game:** open each profession window once, so the book knows your recipes; a trainer's window tells it
   the skill each recipe is taught at (an estimate, `~`, until then).
 - Many Forever-new recipes have no known source yet: they are left out unless you tick *Source unknown*.
+  Open a vendor that sells recipes and the book remembers who and where, for all your characters; with
+  [Elan's Toolkit](ElansToolkit.md) it also uses the vendors and drops the Toolkit has recorded.
 
 ### With Zygor Guides
 
