@@ -47,30 +47,20 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
   and the ones that need an Iron Oven next to the fire.
 - **Recipes around your skill** in their colours, and **recipe seller pins** on the world map for your side.
 
-### What to make next
+### Cookbook
 
-- **A panel beside your profession window** for Alchemy, Blacksmithing, Enchanting, Engineering, Leatherworking, Tailoring,
-  First Aid, Mining's smelting and Cooking: the five best recipes to level with right now, in the colour the game gives them at your
-  skill, with about how many crafts they stay worth it. Hover one for its reagents (have / need); click one you know and the
-  window opens it. It only sits beside the window and changes nothing in it.
-- **Your bags and bank:** `x3` when you can make it now, or which reagents are missing (and when you can make a missing one
-  yourself, like Bolt of Linen Cloth). The bank counts as of your last visit.
-- **Shopping list to your cap:** unfold it under the panel. The recipes from your skill to your cap, and every reagent they
-  take minus what you have; bars say how much ore Mining smelts them from. The crafts are an average, since skill-ups past
-  orange are luck.
-- **Cooking** also shows the best buff food for your class as its own row, and recipes you buy say so: hover for the
-  nearest seller of your side, click for a waypoint.
-- **Where to get each reagent:** mined, skinned, herbs, cloth from humanoids, disenchanted, fished, the nearest vendor of
-  your side (click the line for a waypoint), or the zones where beasts drop it at your level.
-- **Your other characters:** with [Elan's Bags](ElansBags.md) the list says who has a reagent you still need, in their bags or
-  bank. Switch it off on the Skills & trainers tab.
-- **It learns from the game:** the profession window tells it which recipes you know, and a trainer's window the skill each
-  recipe is taught at. Recipes from a pattern or plans are only suggested once you know them.
-- **Forever's own numbers** from the client: skill-up ranges, reagents, recipe items and where to craft.
-- **With Zygor Guides:** while Zygor shows a profession guide, the panel's top row is Zygor's current craft step: how many
-  are left, what you can make now or what is missing, in your colour. It warns when that step is grey for you or names
-  something Forever's data doesn't have. The guide tracker steps aside, and Zygor gets your real skill so its steps tick
-  off (only the skill numbers in Zygor's list are changed). `/eprof zygor` switches each part.
+- **Every cooking recipe in a window of its own**: the **Cookbook** button above your Cooking window (switch it off on the
+  Cooking tab), or `/eprof cookbook`. Search, and filter by known, missing, can learn now, and buff.
+- **Each recipe's page:** skill-up points, buff, ingredients with what you have and where to get the rest, and where to learn
+  it (trainer, vendor, drop, quest) with a waypoint when there is a spot on the map. Some Forever-new recipes have no known
+  source yet.
+- **It learns from the game:** open your Cooking window once, so the book knows your recipes; a trainer's window tells it the
+  skill each recipe is taught at.
+
+### With Zygor Guides
+
+- While Zygor shows a profession guide, our guide tracker steps aside, and Zygor gets your real skill so its steps tick off
+  (only the skill numbers in Zygor's list are changed). `/eprof zygor` switches each part.
 
 ### Skills and trainers
 
@@ -107,8 +97,8 @@ Right-click the minimap button for Fishing. It is also under Options > AddOns.
 | `/angler bind <key>`, `/angler bindgear <key>` | the Cast / hook key and the Pole / weapons key |
 | `/eprof skills` | the Skills & trainers tab · `/eprof skills map`, `minimap`, `outgrown`: the trainer pins |
 | `/eprof guide` | the Guide tab · `/eprof guide show\|hide\|next\|prev`: the tracker |
-| `/eprof next` | what to make next in each crafting profession · `/eprof next tailoring`: one profession · `/eprof next shop [profession]`: the plan and shopping list to your cap · `/eprof next panel`, `bank`: the panel, count the bank · `/eprof next gap 40`: the panel further from the window |
-| `/eprof zygor` | what the Zygor bridge sees · `/eprof zygor hint`, `sync`, `yield` `on` / `off`: the panel row, the skill sync, the tracker stepping aside |
+| `/eprof cookbook` | the Cookbook · `/eprof cooking`: the Cooking tab |
+| `/eprof zygor` | what the Zygor bridge sees · `/eprof zygor sync`, `yield` `on` / `off`: the skill sync, the tracker stepping aside |
 | `/eprof minimap` | show or hide the minimap button |
 | `/eprof changes`, `bugs`, `diag` | what's new, its Bug Trap, a diagnostics run for the Outpost's Health window |
 
