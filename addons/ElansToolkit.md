@@ -41,6 +41,10 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
   window counts the hidden lines: click it for the tab, right-click turns Chat Guard on or off.
 - **Bug Trap**: catches the errors of Elan's addons (or of all addons, or none) without the game's pop-up, with a copy
   window for bug reports.
+- **Notes**: a notepad in the game with simple formatting: `#` titles, `**bold**`, `*italic*`, `~~strike~~`,
+  `==highlight==`, `` `code` ``, lists, quotes, lines, code blocks and raid marks like `{skull}`. Tasks (`- [ ]`) get a box
+  you click to tick. Double-click a line to edit it there; shift-click an item while editing to put its link in. **Pin**
+  puts a note on your screen as a small sticky. Saved as you type, for the whole account, never shared.
 - **Atlas recording** (for Elan's Outpost, on by default): what drops, what vendors sell, where creatures stand, as ids
   and counts only. It can be turned off in Settings.
 
@@ -56,6 +60,7 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
 | `/etk way list`, `way next`, `way prev`, `way clear` | your waypoints |
 | `/etk trip <stop>; <stop>; ...` | a trip of up to 10 stops (`[fly] <zone> <x> <y> [title]` each) |
 | `/etk spam` | the Chat Guard tab · `/etk spam on\|off`, `button`, `clear`, `status`, `allow <name>`, `unallow <name>`, `test <text>` (how a line would score) |
+| `/etk notes` or `/enotes` | open or close Notes · `/etk notes new`: a new note · `/etk notes pin`: pin the open note to the screen (again: take it down) |
 | `/etk flights`, `nav`, `bugs`, `options` | open that tab |
 | `/etk prof` | says where the profession features went (`/eprof`, Elan's Profession Helper) |
 | `/etk button` | show or hide the minimap button |
