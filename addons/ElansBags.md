@@ -49,7 +49,7 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
 | `/ebags view` | switch between All and Categories |
 | `/ebags sort` | let the game sort your bags |
 | `/ebags sell` | sell junk (at a merchant) · `/ebags junk`: the marked items · `/ebags junk auto`: auto-sell on/off |
-| `/ebags chars` | the characters it knows · `/ebags forget <name>`: hide one |
+| `/ebags chars` | the characters it knows · `/ebags forget <name>`: forget one you deleted |
 | `/ebags alt <name>` | see that character's bags and bank |
 | `/ebags bank on\|off` | use the Bags bank window or the game's |
 | `/ebags mail on\|off` | show or hide the list next to the mailbox |

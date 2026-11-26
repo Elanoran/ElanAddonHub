@@ -143,6 +143,26 @@ function H.Characters()
   return out
 end
 
+-- Hub 1.21.0: forget a character (one that was deleted or moved): its data here (ElansHubData.chars[key]), its companion
+-- note (ElansHubDB.chars[key]) and anything still queued for it. Subscribers of each module it had are told, so readers
+-- such as Elan's Bags drop it. The character being played can't be forgotten (it would come right back).
+-- Returns true when there was something to forget.
+function H.Forget(key)
+  if not loaded or type(key) ~= "string" or key == "" or key == charKey() then return false end
+  local d = ensure()
+  local c = d.chars[key]
+  local had = type(c) == "table"
+  local mods = {}
+  if had and type(c.mods) == "table" then for name in pairs(c.mods) do if type(name) == "string" then mods[#mods + 1] = name end end end
+  table.sort(mods)
+  d.chars[key] = nil
+  local db = rawget(_G, "ElansHubDB")
+  if type(db) == "table" and type(db.chars) == "table" and db.chars[key] ~= nil then db.chars[key] = nil had = true end
+  for id, item in pairs(pending) do if item.key == key then pending[id] = nil end end
+  for _, m in ipairs(mods) do notify({ module = m, scope = "char", key = key }) end
+  return had
+end
+
 function H.Publish(module, version, data, opts)
   if not validModule(module) then return false, "bad module name" end
   if type(version) ~= "number" or version ~= math.floor(version) or version < 1 or version > 999 then

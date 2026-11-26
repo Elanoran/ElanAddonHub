@@ -76,3 +76,5 @@
 1.20.5 Copy from any chat window, not only General: every chat window has a small note icon in its top-right corner (faint until you point at it) that opens the line picker on that window, and /ehub copy now uses the tab you have selected. Turn the icon off in /ehub > General
 
 1.20.6 Your saved bank is right on WoW Forever: the keyring was saved as the main bank and the last two bank tabs were left out. Visit your bank once on each character to update what the Outpost and the item tooltips show
+
+1.21.0 Characters you deleted can be forgotten: Elan's Bags' Forget (Settings > Alts, or the mailbox list) now removes the character's saved bags, bank and gear here too, so it leaves the item tooltips, the mailbox list and the Outpost's Inventory for good

@@ -167,6 +167,9 @@ end
 - **`ElansHub.CharKey()`** returns `"Realm-Name"`, the one key format for characters everywhere.
 - **`ElansHub.Characters()`** (Hub 1.13.0) lists every character the Hub has data for:
   `{ { key, at, modules = { ... } } }`, newest first. Feature addons use it instead of reading `ElansHubData` directly.
+- **`ElansHub.Forget(charKey)`** (Hub 1.21.0) drops a character's data (`ElansHubData.chars[charKey]`) and its companion note
+  (`ElansHubDB.chars[charKey]`), for a character that was deleted. Subscribers of each module it had are called with that
+  `charKey`, so readers drop it. Refused (`false`) for the character being played; `true` when something was there.
 - **`ElansHub.Note(kind, id, extra)`** (Hub 1.19.0) puts a small note on the status strip for the Outpost, live
   (see Notes above). Returns `true` when queued, `false` when the strip is off or the kind is not 64-255.
   Guard it like the others: `if H and H.Note then ... end`.
