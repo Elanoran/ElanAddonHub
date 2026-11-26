@@ -25,7 +25,9 @@ Needs [Elan's Toolkit](ElansToolkit.md); get both with [Elan's Outpost](../READM
 - **Rare radar**: an icon when a tameable rare's spawn spot is near; alerts for rares and for beasts that teach you a new rank. With the Toolkit's Camp Boss switched on, she says your alerts instead of chat.
 - **Taming helper**: after a tame, which ranks you still have to learn from that beast.
 - **Map pins** for beasts (filterable), Stable Masters, hunter and pet trainers and ammo vendors: hover the paw button
-  next to the world map.
+  next to the world map. The vendor pins can also be switched in Elan's Toolkit's Map layers panel.
+- **Learned vendors**: a vendor that sells arrows, bullets or pet food but isn't in the lists yet (WoW Forever's new
+  vendors) is noted when you open its window, and from then on shows as an ammo vendor and in the pet food finder.
 
 **Combat** (shown on Elan's Toolkit's HUD)
 - **Distance strip**: melee, dead zone or in range. With the Toolkit's center bars on, it's a small pill beside the right arc.

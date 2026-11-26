@@ -30,10 +30,13 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
   Fishing with [Elan's Profession Helper](ElansProfessionHelper.md) is the first. She speaks over it. It is on her tab
   (**Activity card**, takes a `/reload`); with it off, addons use their own window.
 - **Zone levels** on the world map: hover a zone on a continent map, or see "Level x-y" on a zone map.
-- **Flight masters and routes** on the world map (on by default, Navigation tab): your faction's flight masters and the
-  shared ones in small badges (Alliance blue, Horde red, both gold) and the routes between them along the path the game
-  flies. Ones this character hasn't learned yet are greyed (noted each time you open a flight map). Hover one for the
-  flights from there with their times; click for a waypoint.
+- **Flight masters, ships and zeppelins** on the world map: your faction's flight masters and the shared ones in small
+  badges (Alliance blue, Horde red, both gold), and boat docks and zeppelin and skyship towers with their way across the
+  sea, Forever's new ships included. Flight routes between the flight masters can be switched on too (off by default).
+  Ones this character hasn't learned yet are greyed (noted each time you open a flight map). Hover one for the flights or
+  boats from there; click for a waypoint.
+- **Map layers**: a button on the world map bar opens a panel with a switch for each kind of pin, the Toolkit's and those
+  other Elan's addons add.
 - **Professions** moved to [Elan's Profession Helper](ElansProfessionHelper.md) in 0.23.0: the skills and trainers tab, the
   trainer pins and the gathering guide, with your settings. The Toolkit still records your nodes and fishing spots, and its
   arrow can walk a gathering route from the Profession Helper's tracker.
