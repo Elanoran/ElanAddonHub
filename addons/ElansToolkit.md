@@ -37,9 +37,6 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
   boats from there; click for a waypoint.
 - **Map layers**: a button on the world map bar opens a panel with a switch for each kind of pin, the Toolkit's and those
   other Elan's addons add.
-- **Layer badge**: a small plate under the minimap with the layer you are on, read from the NPCs around you (green while
-  fresh, grey once old). Hover it for the layers seen in this zone and how to change layer; a chat line says when your
-  layer changes. Nothing is sent to anyone.
 - **Professions** moved to [Elan's Profession Helper](ElansProfessionHelper.md) in 0.23.0: the skills and trainers tab, the
   trainer pins and the gathering guide, with your settings. The Toolkit still records your nodes and fishing spots, and its
   arrow can walk a gathering route from the Profession Helper's tracker.
@@ -76,7 +73,6 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
 | `/etk flights`, `nav`, `bugs`, `options` | open that tab |
 | `/etk prof` | says where the profession features went (`/eprof`, Elan's Profession Helper) |
 | `/etk button` | show or hide the minimap button |
-| `/etk layer` | your layer and the layers seen here · `help`: how to change layer · `badge`, `alert`: switch the badge or the chat line · `clear` |
 
 `/elanstoolkit` works too, and `/way` when no other addon (such as TomTom) has it.
 
