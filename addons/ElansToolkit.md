@@ -73,6 +73,7 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
 | `/etk flights`, `nav`, `bugs`, `options` | open that tab |
 | `/etk prof` | says where the profession features went (`/eprof`, Elan's Profession Helper) |
 | `/etk button` | show or hide the minimap button |
+| `/etk layer` | when the game last moved you to another layer · `alert`, `sound`: the chat line and sound on a move |
 
 `/elanstoolkit` works too, and `/way` when no other addon (such as TomTom) has it.
 
