@@ -18,7 +18,8 @@ Needs [Elan's Toolkit](ElansToolkit.md); get both with [Elan's Outpost](../READM
 - **Pet spell bar**: a paw button that opens Call, Dismiss, Revive, Mend, Feed, Tame and Beast Lore, usable in combat.
 
 **Taming**
-- **Beast Finder**: 598 tameable beasts with their spawn points, a 3D model and a waypoint button.
+- **Beast Finder**: 741 beasts with their spawn points, a 3D model and a waypoint button, including WoW Forever's new ones
+  (the Fox family, Zephras Isle, Riverglades) from [Trueshot Lodge](https://github.com/chazlander/TrueshotLodge) (MIT).
 - **Pet Abilities** and **Pet Families**: every ability rank and which beasts teach it; an overview of each family.
 - **Tooltips** on beasts: at a glance with icons, tameable or not, what it teaches, whether that is a new rank for you, diet and
   speed. Hold Shift for the details.
@@ -35,6 +36,8 @@ Needs [Elan's Toolkit](ElansToolkit.md); get both with [Elan's Outpost](../READM
 - **Distance strip**: melee, dead zone or in range. With the Toolkit's center bars on, it's a small pill beside the right arc.
 - **Auto Shot timer** on the cast bar: "Reload - free to move" and "Aiming - don't move".
 - A warning when Aspect of the Cheetah or Pack may daze you, and a **post-fight summary** (clipped shots, damage, tips).
+- **Sting, Mark and trap timers** in the Toolkit's icon row, from your own casts.
+- **Reminders**: no aspect at a dungeon pull, Growl autocast for where you are, Track Humanoids in battlegrounds, no pet.
 
 **Hunter**
 - **Hunter Skills**: what your trainer teaches by level (train now, coming up, known).
@@ -56,7 +59,8 @@ Needs [Elan's Toolkit](ElansToolkit.md); get both with [Elan's Outpost](../READM
 | `/ehh hud` | show or hide the feed / ammo strip |
 | `/ehh pins off\|new\|tameable\|rare\|elite\|all` | which beasts get map pins |
 | `/ehh route on\|off\|record\|stop\|cancel\|clear` | rare routes; record your own by riding the loop |
-| `/ehh track <name>` | a banner and a sound when that beast's nameplate shows up · `list`, `clear`, `sound`, `test` |
+| `/ehh track <name>` | a banner and a sound when that beast's nameplate shows up · `list`, `clear`, `sound`, `test`, `scan` (what the scan key targets), `range 41/60/80/100/off` (nameplate range) |
+| `/ehh feedtest` | show the hunger alert |
 | `/ehh known` | the pet ability ranks you know |
 | `/ehh fed` | reset the feed timer · `/ehh food`: foods you told it to ignore |
 | `/ehh export`, `/ehh import`, `/ehh sync` | share discoveries |
