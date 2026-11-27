@@ -56,6 +56,7 @@ Needs [Elan's Toolkit](ElansToolkit.md); get both with [Elan's Outpost](../READM
 | `/ehh hud` | show or hide the feed / ammo strip |
 | `/ehh pins off\|new\|tameable\|rare\|elite\|all` | which beasts get map pins |
 | `/ehh route on\|off\|record\|stop\|cancel\|clear` | rare routes; record your own by riding the loop |
+| `/ehh track <name>` | a banner and a sound when that beast's nameplate shows up · `list`, `clear`, `sound`, `test` |
 | `/ehh known` | the pet ability ranks you know |
 | `/ehh fed` | reset the feed timer · `/ehh food`: foods you told it to ignore |
 | `/ehh export`, `/ehh import`, `/ehh sync` | share discoveries |
