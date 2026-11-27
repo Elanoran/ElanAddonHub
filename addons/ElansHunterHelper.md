@@ -26,6 +26,9 @@ Needs [Elan's Toolkit](ElansToolkit.md); get both with [Elan's Outpost](../READM
 - **Taming helper**: after a tame, which ranks you still have to learn from that beast.
 - **Map pins** for beasts (filterable), Stable Masters, hunter and pet trainers and ammo vendors: hover the paw button
   next to the world map. The vendor pins can also be switched in Elan's Toolkit's Map layers panel.
+- **Routes for rares**: a rare with several spawn points, selected in the Finder, gets a numbered loop with a line on the
+  world map and the minimap, starting at the spot nearest you. Record your own around cliffs with `/ehh route record`.
+  With the Toolkit's layer badge it also remembers which layers you checked each rare on and where you saw it.
 - **Learned vendors**: a vendor that sells arrows, bullets or pet food but isn't in the lists yet (WoW Forever's new
   vendors) is noted when you open its window, and from then on shows as an ammo vendor and in the pet food finder.
 
@@ -53,6 +56,7 @@ Needs [Elan's Toolkit](ElansToolkit.md); get both with [Elan's Outpost](../READM
 | `/ehh layout` | move the HUD pieces |
 | `/ehh hud` | show or hide the feed / ammo strip |
 | `/ehh pins off\|new\|tameable\|rare\|elite\|all` | which beasts get map pins |
+| `/ehh route on\|off\|record\|stop\|cancel\|clear` | rare routes; record your own by riding the loop |
 | `/ehh known` | the pet ability ranks you know |
 | `/ehh fed` | reset the feed timer · `/ehh food`: foods you told it to ignore |
 | `/ehh export`, `/ehh import`, `/ehh sync` | share discoveries |
