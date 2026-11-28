@@ -33,7 +33,7 @@
 --   kind, data   free tags the provider can read back from the pin in its callbacks (pin.kind / pin.data)
 --   tooltip      function(Tip, pin): the lines (the lib does Tip.Begin / the "Click: waypoint" line / the distance / Tip.Show)
 --   waypoint     world: a title string (or function(pin) returning one): clicking the pin sets a waypoint (TomTom + the
---                map's own waypoint); onClick = function(pin, mouseButton) replaces that
+--                map's own waypoint); onClick = function(pin, mouseButton) replaces that (minimap points: the only click)
 --   label        text drawn on the pin (a route number); color = {r,g,b,a} tints the icon (use with a plain white texture)
 --   range        minimap: yards. The pin fades out between range/2 and range and is hidden beyond it (nil = no fade)
 -- LINES: { pts = { {x, y}, ... } (percent), closed = true joins the last point to the first, color = {r,g,b,a} (default
@@ -44,7 +44,7 @@
 -- driver OnUpdate that reads the map's public state; NOTHING of Blizzard's map is hooked, parented to or written to (any of
 -- that can taint Blizzard's pin code, whose SetPassThroughButtons calls are then blocked in combat).
 local Lib = _G.ElansLib
-local M = Lib:NewModule("Pins", 6)
+local M = Lib:NewModule("Pins", 7)
 if not M then return end
 
 local Secret = Lib:Get("Secret")
@@ -201,6 +201,11 @@ local function miniPin(P, i)
     if pt.tooltip then pt.tooltip(Tip, self) end
     Tip.Pair("Distance", string.format("%d yd", self.dist or 0))
     Tip.Show()
+  end)
+  -- a minimap point with onClick takes clicks; the others let nothing happen (no waypoint: you are already near it)
+  p:SetScript("OnMouseUp", function(self, button)
+    local pt = self.pt
+    if pt and pt.onClick then pt.onClick(self, button) end
   end)
   P.mini[i] = p
   return p
