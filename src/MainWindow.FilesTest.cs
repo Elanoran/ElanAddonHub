@@ -365,6 +365,21 @@ namespace ElansAddonHub
                 check("image: the MIME type alone does not make a picture (a program called image/png)", !new FileVM { Name = "patch.exe", Mime = "image/png", Size = 100 }.IsImage && !new FileVM { Name = "pack.zip", Mime = "image/png", Size = 100 }.IsImage && !new FileVM { Name = "noext", Mime = "image/png", Size = 100 }.IsImage);
                 check("image: a picture name with an image type is one; a picture name with a text type is not; too big is not", new FileVM { Name = "shot.png", Mime = "image/png", Size = 100 }.IsImage && new FileVM { Name = "shot.JPG", Mime = "image/jpeg", Size = 100 }.IsImage
                     && !new FileVM { Name = "shot.png", Mime = "text/plain", Size = 100 }.IsImage && !new FileVM { Name = "shot.png", Mime = "image/png", Size = 9 * 1024 * 1024 }.IsImage);
+                // ---- a pasted picture: a small one stays PNG, a big one (noise does not compress, like a game shot) goes up as a JPEG that shows in the chat
+                {
+                    var pasteDir = Directory.CreateDirectory(Path.Combine(work, "paste")).FullName;
+                    var pWhen = new DateTime(2026, 11, 28, 17, 51, 26);
+                    var pSmall = System.Windows.Media.Imaging.BitmapSource.Create(64, 64, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, new byte[64 * 64 * 4], 64 * 4);
+                    var pSmallPath = LodgeFiles.SavePastedImage(pSmall, pasteDir, pWhen);
+                    check("paste: a small picture stays PNG", Path.GetFileName(pSmallPath) == "pasted-20261128-175126.png" && File.Exists(pSmallPath));
+                    int pBw = 1400, pBh = 1000; var pPx = new byte[pBw * pBh * 4]; new Random(7).NextBytes(pPx);
+                    for (int i = 3; i < pPx.Length; i += 4) pPx[i] = 255;
+                    var pBig = System.Windows.Media.Imaging.BitmapSource.Create(pBw, pBh, 96, 96, System.Windows.Media.PixelFormats.Bgra32, null, pPx, pBw * 4);
+                    var pBigPath = LodgeFiles.SavePastedImage(pBig, pasteDir, pWhen.AddSeconds(16));
+                    var pBigLen = File.Exists(pBigPath) ? new FileInfo(pBigPath).Length : -1;
+                    check("paste: a big picture goes up as a JPEG under the chat picture limit, and no PNG is left behind", Path.GetFileName(pBigPath) == "pasted-20261128-175142.jpg" && pBigLen > 0 && pBigLen <= FileVM.AutoImageMax
+                        && !File.Exists(Path.Combine(pasteDir, "pasted-20261128-175142.png")) && new FileVM { Name = Path.GetFileName(pBigPath), Mime = "image/jpeg", Size = pBigLen }.IsImage);
+                }
                 fake = new FakeFilesServer();
 
                 // ---- a server without the feature: the page is hidden and nothing is asked

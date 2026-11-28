@@ -1182,15 +1182,12 @@ namespace ElansAddonHub.Lodge
                     foreach (string f in Clipboard.GetFileDropList()) if (File.Exists(f)) _ = Share(f);
                     return true;
                 }
-                // a picture on the clipboard (not text that merely came with one): upload it as pasted-<time>.png
+                // a picture on the clipboard (not text that merely came with one): upload it as pasted-<time>.png, or .jpg when the PNG is big
                 if (Clipboard.ContainsImage() && !Clipboard.ContainsText())
                 {
                     var img = Clipboard.GetImage();
                     var dir = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "elanshub-paste-" + Guid.NewGuid().ToString("N").Substring(0, 8))).FullName;
-                    var path = Path.Combine(dir, $"pasted-{DateTime.Now:yyyyMMdd-HHmmss}.png");
-                    var enc = new PngBitmapEncoder();
-                    enc.Frames.Add(BitmapFrame.Create(img));
-                    using (var fs = File.Create(path)) enc.Save(fs);
+                    var path = LodgeFiles.SavePastedImage(img, dir, DateTime.Now);
                     _ = Share(path, true);
                     return true;
                 }

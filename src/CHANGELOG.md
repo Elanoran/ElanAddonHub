@@ -3,6 +3,9 @@
 Newest first. `Tools/release.py` (addon repo) reads the sections newer than the previous release for the GitHub release notes.
 Keep one `## x.y.z` section per hub version. This file is also shown in the Outpost (Settings > About > What's new): public text only - no paths, names, addresses or keys.
 
+## 3.11.1
+- **Pasted screenshots show in the chat again.** A full-screen game screenshot pasted with Ctrl+V was too big as PNG to show in the chat, so it appeared as a file to download. Big pastes now go up as a high-quality JPEG, which shows like any other picture. Small pastes stay PNG, and files you drag in or attach are sent as they are.
+
 ## 3.11.0
 - **Every sharing switch in one place.** Settings > Privacy now lists everything the Outpost shares, grouped by what it is: your status, what you see in the world (Atlas, flight times, the Cairn) and your characters (armory, reputations, map position, the ladder). The same switches still show on the Lodge and General pages; changing one changes both. Blizzard news and game patch notes, once loaded, can now be switched off again, and **Ask me again** brings back the questions that are asked only once.
 - **Fixed: a sharing switch could turn itself back off.** After you turned Atlas sharing on in the welcome guide or on the Atlas card, a click on any other switch on Settings > Lodge put the old value back. The same could happen to the in-game events switch on the Calendar.

@@ -87,6 +87,29 @@ namespace ElansAddonHub.Lodge
         public static readonly HashSet<string> OpenExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "png", "jpg", "jpeg", "gif", "webp", "bmp", "txt", "pdf" };
 
         public static bool IsImageName(string name) => ImageExtensions.Contains(Extension(name));
+
+        // ---- a pasted picture (Ctrl+V in the chat): saved as PNG, but a big one (a full-screen game shot is often 8+ MB as PNG, over
+        // FileVM.AutoImageMax, so it showed as a download card) is saved as a JPEG instead, which shows in the chat. Small pastes stay PNG
+        // so text stays sharp. Only the copy that is sent changes; nothing the user owns is touched. Returns the path to share.
+        public const long PasteJpegOver = 2L * 1024 * 1024;
+        public const int PasteJpegQuality = 90;
+
+        public static string SavePastedImage(System.Windows.Media.Imaging.BitmapSource img, string dir, DateTime now)
+        {
+            var stem = Path.Combine(dir, $"pasted-{now:yyyyMMdd-HHmmss}");
+            var png = stem + ".png";
+            var enc = new System.Windows.Media.Imaging.PngBitmapEncoder();
+            enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(img));
+            using (var fs = File.Create(png)) enc.Save(fs);
+            if (new FileInfo(png).Length <= PasteJpegOver) return png;
+            var jpg = stem + ".jpg";
+            var jenc = new System.Windows.Media.Imaging.JpegBitmapEncoder { QualityLevel = PasteJpegQuality };
+            jenc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(img));
+            using (var fs = File.Create(jpg)) jenc.Save(fs);
+            if (new FileInfo(jpg).Length >= new FileInfo(png).Length) { File.Delete(jpg); return png; }   // JPEG no smaller: keep the PNG
+            File.Delete(png);
+            return jpg;
+        }
         public static bool CanOpenDirectly(string pathOrName) => !string.IsNullOrEmpty(pathOrName) && !IsBlockedName(pathOrName) && OpenExtensions.Contains(Extension(pathOrName));
 
         // true = handed to the shell. False when the extension is not on the list (nothing is started) or Windows could not open it.
