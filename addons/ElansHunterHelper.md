@@ -15,7 +15,7 @@ Needs [Elan's Toolkit](ElansToolkit.md); get both with [Elan's Outpost](../READM
 - **Pet Build**: a training-point planner (a rank costs its own training points; Forever has no Classic cap of 4 active abilities).
 - **Feeding**: a Feed button that glows when your pet needs food and picks the right food. It reads happiness from the game's pet and stable info where it can;
   when WoW Forever hides it, it guesses from how fast your pet lost a level before (or a feed timer until it has learned that).
-- **Pet spell bar**: a paw button that opens Call, Dismiss, Revive, Mend, Feed, Tame and Beast Lore, usable in combat.
+- **Pet spell bar**: a paw button that opens Call, Dismiss, Revive, Mend, Feed, Tame and Beast Lore, plus a row of pet commands and stances (so they can come off the game's 10-slot pet bar), usable in combat.
 
 **Taming**
 - **Beast Finder**: 741 beasts with their spawn points, a 3D model and a waypoint button, including WoW Forever's new ones
