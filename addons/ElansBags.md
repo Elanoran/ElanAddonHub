@@ -26,7 +26,8 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
   bar at the bottom like the bag window's: hover one to see its slots, drop a bag on a slot to equip it.
 - **Hide a special bag**: click the heading of the quiver, reagent bag, keyring or another special bag to hide its slots
   (the heading keeps its counts); click again to show them.
-- **Animated** opening and closing (never in a fight; Settings: Animate opening and closing).
+- **Animated sections**: folding a heading shrinks its items into it and glides the rest up; unfolding drops them back out
+  (never in a fight; Settings: Animate folding sections). A show when the window opens is optional (off by default).
 - **Mailbox list**: on the Send Mail tab, your other characters on this realm and faction, and your friends: this character's, your other characters' and
   Battle.net friends (remembered once seen playing). Click a name to
   put it in the To: field. Your other characters need [Elan's Hub](ElansHub.md) and one login each.
