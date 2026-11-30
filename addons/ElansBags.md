@@ -24,6 +24,9 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
 - **Bank**: on WoW Forever's tabbed bank it opens next to the game's bank and lists every tab with the same search.
   **Sort** lets the game sort it, and the chest icon hides or shows the game's own bank window. The bank's bags sit in a
   bar at the bottom like the bag window's: hover one to see its slots, drop a bag on a slot to equip it.
+- **Hide a special bag**: click the heading of the quiver, reagent bag, keyring or another special bag to hide its slots
+  (the heading keeps its counts); click again to show them.
+- **Animated** opening and closing (never in a fight; Settings: Animate opening and closing).
 - **Mailbox list**: on the Send Mail tab, your other characters on this realm and faction, and your friends: this character's, your other characters' and
   Battle.net friends (remembered once seen playing). Click a name to
   put it in the To: field. Your other characters need [Elan's Hub](ElansHub.md) and one login each.
