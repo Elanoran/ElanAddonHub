@@ -11,7 +11,7 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
 
 - **One window** for all your bags: B and the bag buttons open it. Search by name, type or quality (every word must
   match; "junk" finds grey items). The title counts new items, and the footer shows free slots and your money.
-  Hover the money for every character's gold and the total.
+  Hover the money for every character's gold and the total, with gold waiting in their mail.
 - **Your other characters**: the **Alts** button (or a click on the money) shows any character's bags and bank as they
   were last saved, with a search. **All / Bags / Bank** pick what to show.
 - **Your bank anywhere**: the chest icon shows your bank as it was last saved; at a banker it opens or closes the bank window.
@@ -22,7 +22,8 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
 - **New items** have a gold ring until you hover them.
 - **Bag bar** in the window: hover a bag to see its slots, drop a bag on it to swap.
 - **Bank**: on WoW Forever's tabbed bank it opens next to the game's bank and lists every tab with the same search.
-  **Sort** lets the game sort it, and the chest icon hides or shows the game's own bank window.
+  **Sort** lets the game sort it, and the chest icon hides or shows the game's own bank window. The bank's bags sit in a
+  bar at the bottom like the bag window's: hover one to see its slots, drop a bag on a slot to equip it.
 - **Mailbox list**: on the Send Mail tab, your other characters on this realm and faction, and your friends: this character's, your other characters' and
   Battle.net friends (remembered once seen playing). Click a name to
   put it in the To: field. Your other characters need [Elan's Hub](ElansHub.md) and one login each.
@@ -37,6 +38,9 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
   items; selling automatically is a setting (off by default).
 - **Your other characters** on item tooltips, for example "Elan: 3 (bags) · Measley: 12 (bank)". This needs
   [Elan's Hub](ElansHub.md) and one login on each character.
+- **Mail on item tooltips**: items you mailed to one of your characters show as "mail" on that character until it
+  empties its mailbox, and items you mailed to someone else show as "sent to Bob, 3 d ago" for 30 days. Only item,
+  count, gold, the name and the time are kept, on this PC. `/ebags maillog` lists them.
 - **Low ammo warning** for hunters.
 
 ## Commands
@@ -53,6 +57,7 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
 | `/ebags alt <name>` | see that character's bags and bank |
 | `/ebags bank on\|off` | use the Bags bank window or the game's |
 | `/ebags mail on\|off` | show or hide the list next to the mailbox |
+| `/ebags maillog` | the mail you sent with items or gold, and what waits in each mailbox |
 | `/ebags minimap` | show or hide the minimap button |
 
 `/elansbags` works too.

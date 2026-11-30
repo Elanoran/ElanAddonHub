@@ -831,8 +831,18 @@ for _, e in ipairs({ "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_
                      "PLAYER_LEVEL_UP", "PLAYER_GUILD_UPDATE", "PLAYER_LOGOUT", "UI_SCALE_CHANGED", "DISPLAY_SIZE_CHANGED",
                      "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "PLAYER_FLAGS_CHANGED", "PLAYER_UPDATE_RESTING",
                      "PLAYER_XP_UPDATE", "UPDATE_EXHAUSTION", "GROUP_ROSTER_UPDATE", "PLAYER_DEAD", "PLAYER_ALIVE",
-                     "PLAYER_UNGHOST" }) do
+                     "PLAYER_UNGHOST", "PLAYER_MONEY" }) do
   pcall(f.RegisterEvent, f, e)
+end
+-- PLAYER_MONEY: the saved money follows every change (loot, vendor, mail). Without it the last snapshot could be from before
+-- you mailed all your gold away, and the logout snapshot (where the game reports 0) kept that old amount.
+-- Bursts (looting, selling junk) coalesce into one snapshot 2 s later.
+local moneyPending = false
+local function onMoney()
+  if moneyPending then return end
+  moneyPending = true
+  local function run() moneyPending = false pcall(snapshot) end
+  if C_Timer and C_Timer.After then C_Timer.After(2, run) else run() end
 end
 -- events that only change the presence row: no SavedVariables snapshot needed
 local LIGHT = { ZONE_CHANGED = true, ZONE_CHANGED_INDOORS = true, PLAYER_REGEN_DISABLED = true, PLAYER_REGEN_ENABLED = true,
@@ -847,6 +857,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
     pcall(applyScale)
     return
   end
+  if event == "PLAYER_MONEY" then onMoney() return end
   if event == "PLAYER_REGEN_DISABLED" then combatEvent = true
   elseif event == "PLAYER_REGEN_ENABLED" then combatEvent = false end
   if event == "PLAYER_FLAGS_CHANGED" then
