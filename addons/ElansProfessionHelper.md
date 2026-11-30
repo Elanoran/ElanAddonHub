@@ -25,7 +25,8 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
   line, a lure timer, and what this water needs against what you have (approximate until measured, `/angler water`). With [Elan's Toolkit](ElansToolkit.md) it sits on the activity card under the Camp Boss's bar; without it, it is a
   window of its own you can drag.
 - **The Camp Boss** (Elan's Toolkit, when she is on) has something to say about a good catch, a catch milestone, a long
-  streak and the first of a kind. Without her, the big ones get a chat line.
+  streak, the first of a kind, junk, a broken streak, the start and end of a fishing trip, zen mode and now and then an
+  ordinary catch. Her lines live in the Toolkit (0.35.0 or newer). Without her, the big ones get a chat line.
 - **Catches counted** per session and per character.
 - **Key guide**: the **?** on the fishing card (or `/angler keys`) shows how to fish and your two keys, with a **Set**
   button for each. It opens by itself once if you have no fishing key yet.
