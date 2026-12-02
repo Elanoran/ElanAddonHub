@@ -11,6 +11,9 @@ Works on its own, or get it with [Elan's Outpost](../README.md) to keep it up to
 
 - **Reminders**: an icon when your Seal, Aura, your own Blessing or (when you tank) Righteous Fury is missing. The Seal
   reminder only shows in combat or when you target something you can attack.
+- **Seal helper**: the Seal reminder picks the seal for you. When you tank (tank mode, the group's tank role or a
+  shield) it is Seal of Fury. Otherwise it goes by weapon speed: Seal of Command on a slow weapon (3.5 s or slower,
+  a setting) and Seal of Righteousness on a fast one. The tooltip says why.
 - **Seal and Judgement bar**: how long your Seal has left and when Judgement is ready again.
 - **Blessing timers**: who you blessed and for how long. Gold means re-bless soon, red means it has run out.
 - **Party and raid frames**: compact tiles with health, mana, range, aggro and a mark when you can cleanse someone. Each
