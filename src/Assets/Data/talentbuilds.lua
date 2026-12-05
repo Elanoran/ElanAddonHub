@@ -313,13 +313,13 @@ Builds = {
     {
       id = "moonkin", name = "Moonkin",
       roles = { "Dungeon", "Raid" },
-      desc = "Balance casting: Improved Wrath and Moonglow early, Nature's Grace at 30, Insect Swarm at 34, Moonfury and Moonkin Form at 40, then Improved Starfire. Restoration for Nature's Focus and Naturalist.",
+      desc = "Balance casting: Starlight Wrath and Moonglow early, Nature's Grace at 30, Eclipse and Insect Swarm by 34, Genesis and Moonkin Form at 40. Restoration for Nature's Focus, Heart of the Wild and Naturalist.",
       stats = "Spell Power > Hit > Crit > Intellect",
       tip = "Moonfire and Insect Swarm up, then Wrath and Starfire with Eclipse.",
       order = {
-        { "Improved Wrath", 5 }, { "Moonglow", 3 }, { "Nature's Majesty", 2 }, { "Nature's Splendor", 1 }, { "Improved Moonfire", 2 },
-        { "Nature's Reach", 2 }, { "Vengeance", 5 }, { "Nature's Grace", 1 }, { "Eclipse", 3 }, { "Insect Swarm", 1 }, { "Moonfury", 5 },
-        { "Moonkin Form", 1 }, { "Improved Starfire", 5 }, { "Nature's Focus", 5 }, { "Naturalist", 5 }, { "Reflection", 3 }, { "Gift of Nature", 2 },
+        { "Starlight Wrath", 5 }, { "Moonglow", 3 }, { "Nature's Majesty", 2 }, { "Nature's Splendor", 1 }, { "Moon and Stars", 2 },
+        { "Nature's Reach", 2 }, { "Vengeance", 5 }, { "Nature's Grace", 1 }, { "Eclipse", 3 }, { "Insect Swarm", 1 }, { "Improved Starfire", 2 },
+        { "Genesis", 3 }, { "Moonkin Form", 1 }, { "Genesis", 2 }, { "Nature's Focus", 5 }, { "Heart of the Wild", 5 }, { "Naturalist", 5 }, { "Reflection", 3 },
       },
     },
     {
@@ -332,7 +332,7 @@ Builds = {
         { "Nature's Focus", 5 }, { "Naturalist", 5 }, { "Reflection", 3 }, { "Gift of Nature", 5 }, { "Improved Rejuvenation", 3 },
         { "Swiftmend", 1 }, { "Nature's Swiftness", 1 }, { "Living Spirit", 3 }, { "Improved Regrowth", 4 }, { "Wild Growth", 1 },
         { "Improved Regrowth", 1 }, { "Bloom", 1 }, { "Genesis", 5 }, { "Moonglow", 3 }, { "Nature's Majesty", 2 },
-        { "Nature's Splendor", 1 }, { "Improved Wrath", 5 }, { "Improved Moonfire", 2 },
+        { "Nature's Splendor", 1 }, { "Starlight Wrath", 5 }, { "Moon and Stars", 2 },
       },
     },
   },
