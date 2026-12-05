@@ -1,4 +1,5 @@
--- Elan's Outpost: recommended talent builds for the classes without a helper addon of their own (WoW Forever 1.60.1, the trees of build 70790).
+-- Elan's Outpost: recommended talent builds for the classes without a helper addon of their own (WoW Forever 1.60.1, the trees of build 71309).
+-- Every talent tree has at least one build with "Leveling" in its roles (a natural levelling spec for that tree), next to the group builds.
 -- (Hunter's builds come from Elan's Hunter Helper, Data/Builds.lua, in the same format.)
 -- Each build is its order of points from level 10, one point per level, 51 points in all, written for the trees this game's files have
 -- (the talent names are the game's own). Shaped from the published WoW Forever leveling guides (Method, Warcraft Tavern, Mobalytics),
@@ -47,6 +48,19 @@ Builds = {
         { "Improved Tactical Mastery", 3 }, { "Improved Overpower", 2 }, { "Anger Management", 1 }, { "Deep Wounds", 3 },
       },
     },
+    {
+      id = "rampage", name = "Rampage",
+      roles = { "Leveling", "Solo" },
+      desc = "Fury levelling with two weapons: Cruelty and Unbridled Wrath for crits and rage, Blood Craze and Gore Drinker for self-healing between pulls, Reckless Swings at 25, Death Wish at 30, Flurry in the late 30s and Bloodthirst at 40. Arms basics (Rend, Charge, Deep Wounds) after the capstone.",
+      stats = "Strength > Hit > Crit > Stamina",
+      tip = "Charge in, Bloodrage and Reckless Swings for an early burst of rage; Bloodthirst on cooldown, Whirlwind on packs and Death Wish for the hard pulls.",
+      order = {
+        { "Cruelty", 5 }, { "Unbridled Wrath", 5 }, { "Blood Craze", 3 }, { "Enrage", 2 }, { "Reckless Swings", 1 }, { "Dual Wield Specialization", 4 },
+        { "Death Wish", 1 }, { "Gore Drinker", 2 }, { "Enrage", 2 }, { "Flurry", 3 }, { "Improved Whirlwind", 2 }, { "Bloodthirst", 1 },
+        { "Dual Wield Specialization", 1 }, { "Enrage", 1 }, { "Improved Heroic Strike", 2 }, { "Improved Rend", 3 }, { "Improved Charge", 2 }, { "Improved Tactical Mastery", 3 },
+        { "Deep Wounds", 3 }, { "Anger Management", 1 }, { "Furious Precision", 3 }, { "Piercing Howl", 1 },
+      },
+    },
   },
   ROGUE = {
     {
@@ -88,6 +102,32 @@ Builds = {
         { "Remorseless Attacks", 2 }, { "Vigor", 2 }, { "Dirty Tricks", 2 }, { "Heightened Senses", 1 },
       },
     },
+    {
+      id = "venomblade", name = "Venomblade",
+      roles = { "Leveling", "Solo" },
+      desc = "Assassination levelling: Malice and Remorseless Attacks first for crits, Ruthlessness and a longer Slice and Dice, Cold Blood at 25, Venom at 30, Relentless Strikes and Seal Fate in the 30s, Mutilate at 40. Combat basics (Coup de Grace, cheaper Sinister Strike, Precision) after the capstone.",
+      stats = "Agility > Hit > Crit > Attack Power",
+      tip = "Keep poisons on both weapons; Sinister Strike until 40, then switch to daggers for Mutilate. Cold Blood before a five-point Eviscerate ends most fights early.",
+      order = {
+        { "Malice", 5 }, { "Remorseless Attacks", 2 }, { "Ruthlessness", 3 }, { "Improved Slice and Dice", 3 }, { "Lethality", 2 },
+        { "Cold Blood", 1 }, { "Vigor", 2 }, { "Vile Poisons", 2 }, { "Venom", 1 }, { "Relentless Strikes", 4 }, { "Seal Fate", 3 },
+        { "Vile Poisons", 2 }, { "Mutilate", 1 }, { "Coup de Grace", 3 }, { "Efficient Strikes", 2 }, { "Precision", 3 }, { "Puncturing Wounds", 3 },
+        { "Endurance", 2 }, { "Lightning Reflexes", 2 }, { "Weapon Expertise", 2 }, { "Relentless Strikes", 1 }, { "Vile Poisons", 1 }, { "Blood Splatter", 1 },
+      },
+    },
+    {
+      id = "nightstalker", name = "Nightstalker",
+      roles = { "Leveling", "Solo" },
+      desc = "Subtlety levelling from stealth: Opportunity and Improved Ambush for big openers, Dirty Deeds and Initiative for cheap combo points, Premeditation at 23, Ghostly Strike at 25, Hemorrhage at 30 and Preparation at 31, Boot Knife in the late 30s and Death Mark at 40. Assassination basics (Malice, Ruthlessness) after the capstone.",
+      stats = "Agility > Stamina > Attack Power > Crit",
+      tip = "Open every pull with Premeditation and Ambush, then Hemorrhage; Ghostly Strike lets you Ambush again mid-fight, and Preparation resets Vanish when a pull goes wrong.",
+      order = {
+        { "Opportunity", 5 }, { "Improved Ambush", 3 }, { "Dirty Deeds", 2 }, { "Initiative", 3 }, { "Premeditation", 1 }, { "Serrated Blades", 1 },
+        { "Ghostly Strike", 1 }, { "Serrated Blades", 2 }, { "Elusiveness", 2 }, { "Hemorrhage", 1 }, { "Preparation", 1 }, { "Heightened Senses", 2 },
+        { "Camouflage", 1 }, { "Boot Knife", 5 }, { "Death Mark", 1 }, { "Malice", 5 }, { "Remorseless Attacks", 2 }, { "Ruthlessness", 3 },
+        { "Improved Slice and Dice", 3 }, { "Lethality", 2 }, { "Vigor", 2 }, { "Setup", 3 },
+      },
+    },
   },
   PALADIN = {
     {
@@ -127,6 +167,32 @@ Builds = {
         { "Infusion of Light", 2 }, { "Divine Precision", 2 }, { "Holy Shock", 1 }, { "Purifying Power", 2 }, { "Consecrated Ground", 2 }, { "Holy Power", 5 },
         { "Light's Vigil", 1 }, { "Benediction", 5 }, { "Improved Judgement", 2 }, { "Sanctified Judgement", 3 }, { "Pursuit of Justice", 2 },
         { "Holy Conduit", 2 }, { "Conviction", 1 },
+      },
+    },
+    {
+      id = "shockadin", name = "Shockadin",
+      roles = { "Leveling", "Solo" },
+      desc = "Holy leveling that still hits hard: Divine Strength and Improved Seals first, Holy Conduit and Purifying Power for cheap, frequent Exorcism and Holy Wrath, Divine Precision for spell hit, Holy Shock at 30 and Light's Vigil at 40. Retribution for Benediction, Sanctified Judgement mana and Pursuit of Justice in the 50s.",
+      stats = "Strength > Intellect > Stamina > Crit",
+      tip = "Seal and Judgement in melee, Holy Shock to finish or to heal yourself; Divine Favor on a Holy Light when a pull goes wrong.",
+      order = {
+        { "Divine Strength", 5 }, { "Improved Seals", 5 }, { "Holy Conduit", 2 }, { "Reverence", 2 }, { "Purifying Power", 2 }, { "Divine Precision", 2 },
+        { "Divine Favor", 1 }, { "Healing Light", 1 }, { "Holy Shock", 1 }, { "Consecrated Ground", 2 }, { "Healing Light", 2 }, { "Spiritual Focus", 5 },
+        { "Light's Vigil", 1 }, { "Benediction", 5 }, { "Conviction", 3 }, { "Sanctified Judgement", 3 }, { "Seal of Command", 1 },
+        { "Improved Judgement", 2 }, { "Pursuit of Justice", 2 }, { "Two-Handed Weapon Specialization", 3 }, { "Vindication", 1 },
+      },
+    },
+    {
+      id = "vanguard", name = "Vanguard",
+      roles = { "Leveling", "Solo", "Tank" },
+      desc = "Protection leveling with a shield: Redoubt and Precision first, Shield Specialization for mana on every block, Templar's Bulwark at 22, Swift Judgement at 25, Holy Shield at 30, Iron Creed in the mid 30s and Shieldsworn at 40. Holy for Divine Strength, Improved Seals and Reverence afterwards.",
+      stats = "Stamina > Strength > Block > Intellect",
+      tip = "Pull two or three at once with Righteous Fury and Holy Shield up; blocks refill your mana, so you rarely stop to drink.",
+      order = {
+        { "Redoubt", 5 }, { "Precision", 3 }, { "Divine Intellect", 2 }, { "Shield Specialization", 2 }, { "Templar's Bulwark", 1 }, { "Toughness", 2 },
+        { "Swift Judgement", 1 }, { "Improved Righteous Fury", 3 }, { "Anticipation", 1 }, { "Holy Shield", 1 }, { "Reckoning", 4 }, { "Iron Creed", 3 },
+        { "Toughness", 2 }, { "Shieldsworn", 1 }, { "Divine Strength", 5 }, { "Improved Seals", 5 }, { "Holy Conduit", 2 }, { "Reverence", 2 },
+        { "Purifying Power", 2 }, { "Reckoning", 1 }, { "Divine Intellect", 3 },
       },
     },
   },
@@ -171,6 +237,19 @@ Builds = {
         { "Meditation", 3 }, { "Inner Focus", 1 }, { "Improved Power Word: Shield", 1 }, { "Improved Inner Fire", 3 }, { "Mental Strength", 2 },
       },
     },
+    {
+      id = "smiter", name = "Smiter",
+      roles = { "Leveling", "Solo" },
+      desc = "Holy leveling with Smite and Holy Fire: Holy Specialization and Divine Fury first, Holy Nova at 20, Blessed Recovery for survival, Searing Light at 25, Spiritual Guidance at 30, Twilight Focus against pushback and Prayer of Mending at 40. Discipline for Power in Light, Holy Precision and mana in the 40s and 50s.",
+      stats = "Intellect > Spirit > Spell Power > Stamina",
+      tip = "Holy Fire to open, Shadow Word: Pain, then Smite; Holy Nova when several mobs reach you, and you can always heal yourself out of trouble.",
+      order = {
+        { "Holy Specialization", 5 }, { "Divine Fury", 5 }, { "Holy Nova", 1 }, { "Blessed Recovery", 3 }, { "Improved Renew", 1 }, { "Searing Light", 2 },
+        { "Holy Reach", 2 }, { "Improved Healing", 1 }, { "Spiritual Guidance", 5 }, { "Spirit of Redemption", 1 }, { "Twilight Focus", 3 },
+        { "Litany of Light", 1 }, { "Prayer of Mending", 1 }, { "Power in Light", 5 }, { "Wand Specialization", 2 }, { "Holy Precision", 3 },
+        { "Mental Agility", 3 }, { "Meditation", 3 }, { "Improved Power Word: Shield", 3 }, { "Inner Focus", 1 },
+      },
+    },
   },
   MAGE = {
     {
@@ -211,6 +290,32 @@ Builds = {
         { "Arcane Blast", 1 }, { "Arcane Subtlety", 1 }, { "Arcane Meditation", 3 }, { "Improved Counterspell", 2 }, { "Presence of Mind", 1 },
         { "Arcane Mind", 5 }, { "Arcane Instability", 3 }, { "Arcane Power", 1 }, { "Arcane Wrath", 1 }, { "Incineration", 3 },
         { "Accelerant", 2 }, { "Ignite", 5 }, { "Burning Soul", 3 }, { "Flame Throwing", 2 }, { "Master of Elements", 3 },
+      },
+    },
+    {
+      id = "tempest", name = "Arcane Tempest",
+      roles = { "Leveling", "Solo" },
+      desc = "Arcane leveling: Improved Channeling and Arcane Resilience first, Arcane Concentration for free casts, Arcane Blast at 20, Arcane Wrath at 25, Presence of Mind at 30, Arcane Mind, Arcane Power at 40. Then Precision, plus Fire for Accelerant (faster Arcane Wrath) and Incineration (Arcane Blast crits).",
+      stats = "Intellect > Spell Power > Stamina > Spirit",
+      tip = "Open with Arcane Blast, finish with Arcane Wrath; spend Missile Barrage procs on Arcane Missiles and save Presence of Mind for an emergency instant.",
+      order = {
+        { "Improved Channeling", 3 }, { "Arcane Resilience", 2 }, { "Arcane Concentration", 5 }, { "Arcane Blast", 1 }, { "Arcane Impact", 3 }, { "Missile Barrage", 1 },
+        { "Arcane Wrath", 1 }, { "Arcane Meditation", 3 }, { "Missile Barrage", 1 }, { "Presence of Mind", 1 }, { "Arcane Mind", 5 }, { "Arcane Instability", 3 },
+        { "Improved Channeling", 1 }, { "Arcane Power", 1 }, { "Precision", 3 }, { "Accelerant", 5 }, { "Incineration", 5 }, { "Frost Warding", 2 },
+        { "Arcane Resilience", 1 }, { "Improved Channeling", 1 }, { "Arcane Subtlety", 2 }, { "Magic Absorption", 1 },
+      },
+    },
+    {
+      id = "wildfire", name = "Wildfire",
+      roles = { "Leveling", "Solo" },
+      desc = "Fire leveling: Accelerant for a faster Fireball first, Ignite, Pyroblast at 20, Improved Fire Blast, Master of Elements and Heating Up, Critical Mass and Blast Wave at 33, Fire Power, Combustion at 40. Then Impact stuns, and Frost for Precision, Frost Nova and Ice Block at 59.",
+      stats = "Spell Power > Intellect > Crit > Stamina",
+      tip = "Pull with Pyroblast, then Fireball and Fire Blast; Blast Wave and Frost Nova when mobs reach you.",
+      order = {
+        { "Accelerant", 5 }, { "Ignite", 5 }, { "Pyroblast", 1 }, { "Incineration", 2 }, { "Improved Fire Blast", 2 }, { "Master of Elements", 3 },
+        { "Heating Up", 1 }, { "Burning Soul", 1 }, { "Critical Mass", 3 }, { "Blast Wave", 1 }, { "Burning Soul", 1 }, { "Fire Power", 3 },
+        { "Incineration", 2 }, { "Combustion", 1 }, { "Impact", 3 }, { "Precision", 3 }, { "Frost Warding", 2 }, { "Improved Frost Nova", 2 },
+        { "Permafrost", 3 }, { "Frost Channeling", 3 }, { "Ice Lance", 1 }, { "Ice Shards", 1 }, { "Ice Block", 1 }, { "Incineration", 1 },
       },
     },
   },
@@ -255,6 +360,19 @@ Builds = {
         { "Master Summoner", 2 }, { "Fel Vitality", 3 },
       },
     },
+    {
+      id = "hellfire", name = "Hellfire",
+      roles = { "Leveling", "Solo" },
+      desc = "Destruction leveling: Bane for faster casts first, Molten Skin and Cataclysm for survival and mana, Shadowburn at 20, Ruin, Conflagrate at 25, Agonizing Flames, Bane of Havoc at 30, Fire and Brimstone, Shadow and Flame, Incinerate at 40. Then Intensity, plus Demonology for Demonic Embrace, a sturdier pet and Demonic Sacrifice.",
+      stats = "Spell Power > Intellect > Stamina > Crit",
+      tip = "Send the Voidwalker in, then Immolate, Conflagrate and Incinerate; Shadowburn to finish a target and get the shard back.",
+      order = {
+        { "Bane", 5 }, { "Molten Skin", 3 }, { "Cataclysm", 2 }, { "Shadowburn", 1 }, { "Ruin", 4 }, { "Conflagrate", 1 },
+        { "Agonizing Flames", 3 }, { "Ruin", 1 }, { "Bane of Havoc", 1 }, { "Fire and Brimstone", 3 }, { "Molten Skin", 1 }, { "Shadow and Flame", 5 },
+        { "Incinerate", 1 }, { "Molten Skin", 1 }, { "Intensity", 3 }, { "Demonic Embrace", 5 }, { "Fel Vitality", 3 }, { "Demonic Aegis", 2 },
+        { "Demonic Sacrifice", 1 }, { "Master Summoner", 2 }, { "Cataclysm", 1 }, { "Aftermath", 2 },
+      },
+    },
   },
   SHAMAN = {
     {
@@ -295,6 +413,32 @@ Builds = {
         { "Anticipation", 3 }, { "Toughness", 3 }, { "Improved Ghost Wolf", 2 },
       },
     },
+    {
+      id = "stormlash", name = "Stormlash",
+      roles = { "Leveling", "Solo" },
+      desc = "Elemental leveling: Concussion first, Elemental Alacrity for faster bolts, Elemental Focus at 20, Convection and Eye of the Storm, Call of Thunder at 30, Lightning Overload and Elemental Fury, Lightning Mastery at 40. Restoration's Tidal Focus for hit, then Thundering Strikes and Ancestral Knowledge.",
+      stats = "Spell Power > Intellect > Crit > Stamina",
+      tip = "Open with Lightning Bolt, Flame Shock as it closes in, Earth Shock to finish; Clearcasting makes the next spell free.",
+      order = {
+        { "Concussion", 5 }, { "Elemental Alacrity", 3 }, { "Call of Flame", 2 }, { "Elemental Focus", 1 }, { "Convection", 4 }, { "Eye of the Storm", 3 },
+        { "Elemental Warding", 2 }, { "Call of Thunder", 1 }, { "Lightning Overload", 3 }, { "Elemental Reach", 1 }, { "Elemental Fury", 5 }, { "Lightning Mastery", 1 },
+        { "Convection", 1 }, { "Elemental Reach", 1 }, { "Tidal Focus", 5 }, { "Thundering Strikes", 5 }, { "Ancestral Knowledge", 5 }, { "Call of Flame", 1 },
+        { "Elemental Warding", 1 }, { "Reverberation", 1 },
+      },
+    },
+    {
+      id = "rainwalker", name = "Rainwalker",
+      roles = { "Leveling", "Solo", "Healer" },
+      desc = "Restoration leveling that still kills: Tidal Focus first for hit and cheap heals, Mindfulness, Water Shield at 20 for mana from every hit, Mana Tide Totem at 25, Nature's Swiftness at 30, Healing Way and Purification, Riptide at 40. Enhancement after that for Thundering Strikes, Ancestral Knowledge, Mental Dexterity and Stormstrike.",
+      stats = "Intellect > Healing Power > Stamina > Mana per 5",
+      tip = "Water Shield and Healing Stream Totem up, fight with your weapon and Shocks; Nature's Swiftness into Healing Wave when a fight goes wrong.",
+      order = {
+        { "Tidal Focus", 5 }, { "Mindfulness", 3 }, { "Totemic Focus", 2 }, { "Water Shield", 1 }, { "Healing Focus", 2 }, { "Improved Healing Wave", 2 },
+        { "Mana Tide Totem", 1 }, { "Restorative Totems", 4 }, { "Nature's Swiftness", 1 }, { "Healing Way", 3 }, { "Improved Healing Wave", 1 }, { "Purification", 5 },
+        { "Riptide", 1 }, { "Thundering Strikes", 5 }, { "Ancestral Knowledge", 5 }, { "Mental Dexterity", 3 }, { "Shamanistic Focus", 1 }, { "Elemental Weapons", 3 },
+        { "Stormstrike", 1 }, { "Toughness", 2 },
+      },
+    },
   },
   DRUID = {
     {
@@ -333,6 +477,31 @@ Builds = {
         { "Swiftmend", 1 }, { "Nature's Swiftness", 1 }, { "Living Spirit", 3 }, { "Improved Regrowth", 4 }, { "Wild Growth", 1 },
         { "Improved Regrowth", 1 }, { "Bloom", 1 }, { "Genesis", 5 }, { "Moonglow", 3 }, { "Nature's Majesty", 2 },
         { "Nature's Splendor", 1 }, { "Starlight Wrath", 5 }, { "Moon and Stars", 2 },
+      },
+    },
+    {
+      id = "starcaller", name = "Starcaller",
+      roles = { "Leveling", "Solo" },
+      desc = "Balance leveling: Starlight Wrath first for fast, cheap Wrath, Moonglow and Nature's Majesty, Moon and Stars, Insect Swarm at 25, Vengeance, Nature's Grace at 30, Eclipse and Genesis, Moonkin Form at 40. Restoration after that for Heart of the Wild, Naturalist and Nature's Focus.",
+      stats = "Spell Power > Intellect > Crit > Stamina",
+      tip = "Wrath from range, Moonfire and Insect Swarm as it comes in, Entangling Roots to keep it away; in Moonkin Form, Wrath readies a faster Starfire.",
+      order = {
+        { "Starlight Wrath", 5 }, { "Moonglow", 3 }, { "Nature's Majesty", 2 }, { "Nature's Splendor", 1 }, { "Moon and Stars", 2 }, { "Nature's Reach", 2 },
+        { "Insect Swarm", 1 }, { "Vengeance", 4 }, { "Nature's Grace", 1 }, { "Vengeance", 1 }, { "Eclipse", 3 }, { "Genesis", 5 },
+        { "Moonkin Form", 1 }, { "Improved Starfire", 2 }, { "Heart of the Wild", 5 }, { "Naturalist", 5 }, { "Nature's Focus", 5 }, { "Reflection", 3 },
+      },
+    },
+    {
+      id = "wildbloom", name = "Wildbloom",
+      roles = { "Leveling", "Solo", "Healer" },
+      desc = "Restoration leveling that still kills: Heart of the Wild first, Naturalist for 10% more damage of every kind by 19, Reflection for mana while casting, Swiftmend at 25, Nature's Swiftness at 30, Living Spirit and Improved Regrowth, Wild Growth at 40. Balance after that for Starlight Wrath, Moonglow and Genesis.",
+      stats = "Intellect > Spirit > Healing Power > Stamina",
+      tip = "Cat Form or Wrath to fight, Rejuvenation on yourself before a pull; Swiftmend or Nature's Swiftness into Healing Touch when it gets close.",
+      order = {
+        { "Heart of the Wild", 5 }, { "Naturalist", 5 }, { "Reflection", 3 }, { "Nature's Focus", 2 }, { "Swiftmend", 1 }, { "Improved Rejuvenation", 3 },
+        { "Gift of Nature", 1 }, { "Nature's Swiftness", 1 }, { "Living Spirit", 3 }, { "Gift of Nature", 1 }, { "Improved Regrowth", 5 }, { "Wild Growth", 1 },
+        { "Starlight Wrath", 5 }, { "Moonglow", 3 }, { "Genesis", 5 }, { "Nature's Majesty", 2 }, { "Gift of Nature", 3 }, { "Nature's Splendor", 1 },
+        { "Nature's Focus", 1 },
       },
     },
   },
