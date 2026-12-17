@@ -455,6 +455,14 @@ namespace ElansAddonHub.Services.WorldMap
             Task.Factory.StartNew(Worker, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
         }
 
+        // the game was patched while the Outpost runs (ItemData noticed): read again when what is loaded here is of another build. Not while a read is
+        // under way, and not when nothing was asked for yet.
+        public static void FollowBuild(string now)
+        {
+            lock (gate) { if (!AutoStart || running || (state != State.Ready && state != State.Unavailable) || builtFor == now) return; }
+            Start();
+        }
+
         public static void Disable()
         {
             data = null; Build = null; builtFor = null;

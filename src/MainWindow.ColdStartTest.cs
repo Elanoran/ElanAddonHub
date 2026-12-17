@@ -145,6 +145,21 @@ namespace ElansAddonHub
                     await AtlasView.Open("browse:zones"); await AtlasView.WaitForTest();
                     Check("new data: going to another page draws the newest data and drops the offer", !AtlasView.UpdateOfferedForTest);
                 }
+
+                // ---- a patch while the Outpost is open: only the item reader is woken (as when the game writes DBCache.bin); maps and talents follow by themselves
+                const string live = "wow_classic_beta|1.60.1.99998|beeffeed00000000beeffeed00000000";
+                await WaitFor(() => !GameDataProgress.Now().Busy, 60000);
+                string mapWas = MapData.Build, talWas = TalentData.Build;
+                ItemData.BuildForTest = (r, f) => live;
+                ItemData.Start();
+                bool mapGone = false;
+                await WaitFor(() => { mapGone |= !MapData.Ready || !TalentData.Ready; return MapData.Build == live && TalentData.Build == live && !GameDataProgress.Now().Busy; }, 60000);
+                Check("a patch while the Outpost is open: maps and talents are read again without a restart, and the old ones stay until the new are there",
+                    mapWas != live && talWas != live && MapData.Build == live && TalentData.Build == live && MapData.Ready && TalentData.Ready && !mapGone, mapWas + " -> " + MapData.Build + ", talents " + talWas + " -> " + TalentData.Build + ", gone " + mapGone);
+                int mapStarts = MapData.StartCountForTest, talStarts = TalentData.StartCountForTest;
+                ItemData.Start();
+                await Task.Delay(300); await WaitFor(() => !GameDataProgress.Now().Busy, 60000);
+                Check("a patch while the Outpost is open: the same build again reads no maps or talents", MapData.StartCountForTest == mapStarts && TalentData.StartCountForTest == talStarts);
                 ItemData.BuildForTest = null;
 
                 // ---- pictures: the strip and a page waiting for its first data (the maps held back a few seconds so they can be seen)

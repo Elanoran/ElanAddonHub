@@ -769,7 +769,7 @@ EHH.DefaultBuild = ""pack""
                 }
                 finally { IconStore.WowRoot = savedRoot; IconStore.ForgetMemory(); }
             }
-            catch (Exception e) { notes.Add("skip real game files: " + e.Message); }
+            catch (Exception e) { Check("real game files: the checks run to the end", false, e.ToString()); }
         }
     }
 }

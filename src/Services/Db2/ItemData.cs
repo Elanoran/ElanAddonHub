@@ -255,6 +255,7 @@ namespace ElansAddonHub.Services.Db2
             if (from == "game files" && IsPrevious(saved, build)) GameBuilds.Compare("items", saved.Build, build, saved.Set, set, GameBuilds.DiffItems);   // a patch: what it changed (Settings > About > Game patches)
             LastLoadFrom = from; Stale = false;
             Publish(new ItemSnapshot(set.Client, set.Cache), State.Ready, null);
+            GameDataStart.FollowBuild(build);        // maps, talents, models and light of an older build are read again too
         }
 
         // a saved list of another game build that this Outpost can still read (a changed format reads as null: that is "no data")

@@ -69,7 +69,8 @@ namespace ElansAddonHub.Services.Talents
             .ToDictionary(c => c, c => c.ToUpperInvariant());
 
         // Talents the game's data has but the calculators leave out (a leftover with a bogus position in the game's tables): by class file and spell id.
-        // Seemeta's data includes it, the other calculators' do not, and their digit strings count without it.
+        // Seemeta's data includes it, the other calculators' do not, and their digit strings count without it. The game dropped it in 1.60.1.71346; this stays
+        // for a game folder of an older build.
         static readonly HashSet<string> LeftOut = new HashSet<string> { "HUNTER:19464" };
 
         const string Syms = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz056789";     // talentsforever.com: one symbol per talent, flat across the trees

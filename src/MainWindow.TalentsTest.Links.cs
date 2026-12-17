@@ -233,12 +233,14 @@ namespace ElansAddonHub
             {
                 var mm = h.Nodes.Where(n => n.Spec == 1).ToList();
                 var leftover = mm.FirstOrDefault(n => n.SpellId == 19464);
-                Check("real game files, links: the Hunter's Marksmanship has 17 talents in the game's data; Seemeta counts all 17, the other two sites count 16 (without the leftover Improved Serpent Sting node)",
-                    mm.Count == 17 && leftover != null && TalSiteOrder(h, 1, false).Count == 17 && BuildLinks.SiteNodes(h, 1, false).Count == 17 && BuildLinks.SiteNodes(h, 1, true).Count == 16 && !BuildLinks.SiteNodes(h, 1, true).Contains(leftover), mm.Count + " leftover " + (leftover != null));
+                // 1.60.1.71346 took the leftover Improved Serpent Sting node out of the game's data: since then every site counts the same 16
+                int all = leftover == null ? 16 : 17;
+                Check("real game files, links: the Hunter's Marksmanship has 16 talents, and a 17th (the leftover Improved Serpent Sting node) only before 71346; the sites that leave the leftover out count 16 either way",
+                    mm.Count == all && TalSiteOrder(h, 1, false).Count == all && BuildLinks.SiteNodes(h, 1, false).Count == all && BuildLinks.SiteNodes(h, 1, true).Count == 16 && !BuildLinks.SiteNodes(h, 1, true).Any(n => n.SpellId == 19464), mm.Count + " leftover " + (leftover != null));
                 // a talent after the leftover in the row / column order lands on the right node on the sites that leave it out
                 var big = TalGenerate(h, 51, true, null);
                 var withLast = BuildLinks.Decode(TalWftLink(h, big), set, nameOf);
-                Check("real game files, links: on the Hunter a link from a site that leaves the leftover out puts every Marksmanship rank on the node it was made for", withLast.Ok && TalSiteOrder(h, 1, true).All(n => withLast.State.Rank(n.Id) == big.Rank(n.Id)) && withLast.State.Rank(leftover.Id) == 0);
+                Check("real game files, links: on the Hunter a link from a site that leaves the leftover out puts every Marksmanship rank on the node it was made for", withLast.Ok && TalSiteOrder(h, 1, true).All(n => withLast.State.Rank(n.Id) == big.Rank(n.Id)) && (leftover == null || withLast.State.Rank(leftover.Id) == 0));
             }
             // ---- Talents Forever -7 and -6 on the real trees (build 70425). Links copied from the site's own Popular builds (October 2026); the -6 forms are the
             // same builds written in the site's -6 order (its TALENT_ORDER_V6), the order codes the same points in the same sequence. No network.

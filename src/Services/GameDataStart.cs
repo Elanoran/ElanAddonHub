@@ -22,6 +22,17 @@ namespace ElansAddonHub.Services
             if (TalentData.AutoStart) TalentData.Start();
         }
 
+        // The game was patched while the Outpost was open: items, spells and classes are read again when the game writes DBCache.bin (ItemData watches it);
+        // the readers that watch nothing themselves follow here, each only when its data is of another build.
+        public static void FollowBuild(string build)
+        {
+            if (build == null) return;
+            MapData.FollowBuild(build);
+            TalentData.FollowBuild(build);
+            ModelData.FollowBuild(build);
+            WorldMap.WorldLight.FollowBuild(build);
+        }
+
         // the switches are read now (the self-test turns them off before the window is made, and on again in its own sections)
         public static Task StartAllLater()
         {

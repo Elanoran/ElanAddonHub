@@ -45,6 +45,8 @@ namespace ElansAddonHub.Services.Maps
         public static bool Ready => state == State.Ready && index != null;
         public static int StartCountForTest;
 
+        public static string Build => build;
+
         // The game build the index was made from, as a short file-name-safe stamp ("1.60.1.70338-2417084b"). Map pictures are cached under it.
         public static string BuildStamp => Stamp(build);
 
@@ -109,6 +111,14 @@ namespace ElansAddonHub.Services.Maps
         }
 
         static bool SafeEnabled() { try { return Enabled(); } catch { return true; } }
+
+        // the game was patched while the Outpost runs (ItemData noticed): read again when what is loaded here is of another build. Not while a read is
+        // under way, and not when nothing was asked for yet.
+        public static void FollowBuild(string now)
+        {
+            lock (gate) { if (!AutoStart || running || (state != State.Ready && state != State.Unavailable) || build == now) return; }
+            Start();
+        }
 
         public static void Disable()
         {
